@@ -1,0 +1,98 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "صفحه اصلی";
+}
+
+<div class="container margin-top-30">
+    <div class="row">
+
+        <aside class="col-md-4 col-sm-12 col-xs-12 pull-right">
+
+            <!-- Show Groups Start -->
+            <section class="category-section border-radius store-box">
+                <header><i class="bi bi-folder-fill"></i> <h3> دسته بندی ها </h3></header>
+                <ul>
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <li><a asp-controller="Product" asp-action="Archive" asp-route-id="@cat.CategoryId"> @cat.CategoryTitle <span>@cat.Products.Count</span></a></li>
+                    }
+                </ul>
+            </section>
+            <!-- Show Groups End -->
+
+            <!-- Most Visited Start -->
+            <section class="last-news-side border-radius store-box">
+                <header><i class="bi bi-star-fill"></i> <h3> پربازدیدترین محصولات </h3></header>
+                <ul>
+                    @foreach (var p in Model.MostVisitedProducts)
+                    {
+                        <li>
+                            <img class="border-radius" src="~/uploads/products/@p.Image" onerror="this.src='/assets/img/no-image.png'">
+                            <h2><a asp-controller="Product" asp-action="Details" asp-route-id="@p.ProductId">@p.Title</a></h2>
+                            <span>قیمت : @p.Price.ToString("N0") تومان</span>
+                        </li>
+                    }
+                </ul>
+            </section>
+            <!-- Most Visited End -->
+        </aside>
+
+        <div class="col-md-8 col-sm-12 col-xs-12">
+
+            <!-- Slider Start -->
+            @if (Model.SliderProducts.Any())
+            {
+                <div class="news-slider border-radius mb-3">
+                    <div id="slider-one" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner store-box">
+                            @{ var first = true; }
+                            @foreach (var p in Model.SliderProducts)
+                            {
+                                <div class="carousel-item item @(first ? "active" : "")">
+                                    <img src="~/uploads/products/@p.Image" onerror="this.src='/assets/img/no-image.png'" />
+                                    <div class="left-side">
+                                        <h2><a asp-controller="Product" asp-action="Details" asp-route-id="@p.ProductId">@p.Title</a></h2>
+                                        <p>@p.ShortDescription</p>
+                                        <span><i class="bi bi-tag-fill"></i> قیمت : @p.Price.ToString("N0") تومان</span>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                                first = false;
+                            }
+                        </div>
+                        <div class="slider-controls">
+                            <button class="slider-btn next" type="button" data-bs-target="#slider-one" data-bs-slide="next">
+                                <i class="bi bi-arrow-left"></i>
+                                <span>بعدی</span>
+                            </button>
+                            <button class="slider-btn prev" type="button" data-bs-target="#slider-one" data-bs-slide="prev">
+                                <span>قبلی</span>
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+            <!-- Slider End -->
+
+            <!-- Latest Products Start -->
+            <section class="last-news-section border-radius mt-6 store-box">
+                <header><i class="bi bi-bag-fill"></i> <h3> آخرین محصولات فروشگاه</h3></header>
+                <ul>
+                    @foreach (var p in Model.LatestProducts)
+                    {
+                        <li>
+                            <img class="border-radius" src="~/uploads/products/@p.Image" onerror="this.src='/assets/img/no-image.png'" />
+                            <h2><a asp-controller="Product" asp-action="Details" asp-route-id="@p.ProductId">@p.Title</a></h2>
+                            <p>@p.ShortDescription</p>
+                            <span class="date-publish"><i class="bi bi-tag-fill"></i> قیمت : @p.Price.ToString("N0") تومان</span>
+                            <a asp-controller="Product" asp-action="Details" asp-route-id="@p.ProductId" class="more-link"><i class="bi bi-arrow-return-left"></i></a>
+                        </li>
+                    }
+                </ul>
+            </section>
+            <!-- Latest Products End -->
+
+        </div>
+    </div>
+</div>

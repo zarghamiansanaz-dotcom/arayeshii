@@ -1,0 +1,81 @@
+@model ArchiveViewModel
+@{
+    ViewData["Title"] = Model.Category.CategoryTitle;
+}
+
+<div class="container margin-top-30">
+    <div class="row">
+
+        <aside class="col-md-4 col-sm-12 col-xs-12 pull-right">
+            <section class="category-section border-radius store-box">
+                <header><i class="bi bi-folder-fill"></i> <h3> دسته بندی ها </h3></header>
+                <ul>
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <li><a asp-controller="Product" asp-action="Archive" asp-route-id="@cat.CategoryId"> @cat.CategoryTitle </a></li>
+                    }
+                </ul>
+            </section>
+
+            <section class="last-news-side border-radius store-box">
+                <header><i class="bi bi-star-fill"></i> <h3> پربازدیدترین محصولات </h3></header>
+                <ul>
+                    @foreach (var p in Model.MostVisitedProducts)
+                    {
+                        <li>
+                            <img class="border-radius" src="~/uploads/products/@p.Image" onerror="this.src='/assets/img/no-image.png'">
+                            <h2><a asp-controller="Product" asp-action="Details" asp-route-id="@p.ProductId">@p.Title</a></h2>
+                            <span>قیمت : @p.Price.ToString("N0") تومان</span>
+                        </li>
+                    }
+                </ul>
+            </section>
+        </aside>
+
+        <div class="col-md-8 col-sm-12 col-xs-12">
+
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">خانه</a></li>
+                <li class="breadcrumb-item active">@Model.Category.CategoryTitle</li>
+            </ul>
+
+            <section class="last-news-section border-radius mt-4 store-box">
+                <header><i class="bi bi-newspaper"></i> <h3> @Model.Category.CategoryTitle </h3></header>
+
+                @if (!Model.Products.Any())
+                {
+                    <p class="p-3">محصولی در این دسته بندی یافت نشد.</p>
+                }
+
+                <ul>
+                    @foreach (var p in Model.Products)
+                    {
+                        <li>
+                            <img class="border-radius" src="~/uploads/products/@p.Image" onerror="this.src='/assets/img/no-image.png'" />
+                            <h2><a asp-controller="Product" asp-action="Details" asp-route-id="@p.ProductId">@p.Title</a></h2>
+                            <p>@p.ShortDescription</p>
+                            <span class="date-publish"><i class="bi bi-tag-fill"></i> قیمت : @p.Price.ToString("N0") تومان</span>
+                            <a asp-controller="Product" asp-action="Details" asp-route-id="@p.ProductId" class="more-link"><i class="bi bi-arrow-return-left"></i></a>
+                        </li>
+                    }
+                </ul>
+            </section>
+
+            @if (Model.TotalPages > 1)
+            {
+                <nav aria-label="Page navigation">
+                    <ul class="pagination">
+                        @for (int i = 1; i <= Model.TotalPages; i++)
+                        {
+                            <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                                <a class="page-link" asp-controller="Product" asp-action="Archive" asp-route-id="@Model.Category.CategoryId" asp-route-page="@i">@i</a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            }
+
+        </div>
+
+    </div>
+</div>

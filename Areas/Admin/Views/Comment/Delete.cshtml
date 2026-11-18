@@ -1,0 +1,17 @@
+@model Comment
+@{
+    ViewData["Title"] = "حذف دیدگاه";
+}
+
+<h2 class="mb-4">حذف دیدگاه</h2>
+
+<div class="card bg-white p-4" style="max-width:600px">
+    <p>آیا از حذف دیدگاه «<strong>@Model.Name</strong>» برای محصول «@(Model.Product?.Title)» مطمئن هستید؟</p>
+    <blockquote class="blockquote-footer">@Model.CommentText</blockquote>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="CommentId" />
+        <button type="submit" class="btn btn-danger">بله، حذف شود</button>
+        <a asp-action="Index" class="btn btn-secondary">انصراف</a>
+    </form>
+</div>

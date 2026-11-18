@@ -1,0 +1,34 @@
+@model AboutUs
+@{
+    ViewData["Title"] = "ویرایش درباره ما";
+}
+
+<h2 class="mb-4">ویرایش اطلاعات درباره ما</h2>
+
+<div class="card bg-white p-4" style="max-width:600px">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="AboutUsId" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Tell" class="form-label"></label>
+            <input asp-for="Tell" class="form-control" />
+            <span asp-validation-for="Tell" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label"></label>
+            <input asp-for="Address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+        <a asp-action="Index" class="btn btn-secondary">انصراف</a>
+    </form>
+</div>

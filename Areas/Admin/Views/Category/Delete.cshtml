@@ -1,0 +1,23 @@
+@model Category
+@{
+    ViewData["Title"] = "حذف دسته بندی";
+}
+
+<h2 class="mb-4">حذف دسته بندی</h2>
+
+<div class="card bg-white p-4" style="max-width:500px">
+    <p>آیا از حذف دسته بندی «<strong>@Model.CategoryTitle</strong>» مطمئن هستید؟</p>
+
+    @if (Model.Products.Any())
+    {
+        <div class="alert alert-warning">
+            این دسته بندی دارای @Model.Products.Count محصول است. ابتدا محصولات آن را حذف یا به دسته دیگری منتقل کنید.
+        </div>
+    }
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="CategoryId" />
+        <button type="submit" class="btn btn-danger" @(Model.Products.Any() ? "disabled" : "")>بله، حذف شود</button>
+        <a asp-action="Index" class="btn btn-secondary">انصراف</a>
+    </form>
+</div>

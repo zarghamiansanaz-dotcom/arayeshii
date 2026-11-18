@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa-IR">
+<head>
+    <meta charset="UTF-8">
+    <title>@ViewData["Title"] - پنل مدیریت</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/assets/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <style>
+        body { font-family: Tahoma, sans-serif; background: #f4f5f7; }
+        .admin-sidebar {
+            position: fixed; top: 0; right: 0; width: 230px; height: 100vh;
+            background: #212529; color: #fff; padding-top: 20px; overflow-y: auto;
+        }
+        .admin-sidebar a { color: #ced4da; display: block; padding: 10px 20px; text-decoration: none; }
+        .admin-sidebar a:hover, .admin-sidebar a.active { background: #343a40; color: #fff; }
+        .admin-sidebar h4 { color: #fff; text-align: center; padding-bottom: 15px; border-bottom: 1px solid #343a40; margin-bottom: 10px; }
+        .admin-content { margin-right: 230px; padding: 25px; }
+        .admin-topbar { background: #fff; padding: 12px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.1); margin-right: 230px; display:flex; justify-content: space-between; align-items:center; }
+        table th, table td { vertical-align: middle !important; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-sidebar">
+        <h4><i class="bi bi-shop"></i> پنل مدیریت فروشگاه</h4>
+        <a asp-area="Admin" asp-controller="Home" asp-action="Index"><i class="bi bi-speedometer2"></i> داشبورد</a>
+        <a asp-area="Admin" asp-controller="Category" asp-action="Index"><i class="bi bi-tags-fill"></i> دسته بندی ها</a>
+        <a asp-area="Admin" asp-controller="Product" asp-action="Index"><i class="bi bi-box-seam-fill"></i> محصولات</a>
+        <a asp-area="Admin" asp-controller="Comment" asp-action="Index"><i class="bi bi-chat-dots-fill"></i> نظرات کاربران</a>
+        <a asp-area="Admin" asp-controller="ContactUs" asp-action="Index"><i class="bi bi-telephone-fill"></i> تماس با ما</a>
+        <a asp-area="Admin" asp-controller="AboutUs" asp-action="Index"><i class="bi bi-info-circle-fill"></i> درباره ما</a>
+        <a asp-controller="Home" asp-action="Index" asp-area=""><i class="bi bi-box-arrow-in-left"></i> بازگشت به سایت</a>
+    </div>
+
+    <div class="admin-topbar">
+        <span><i class="bi bi-person-circle"></i> @(User.Identity != null && User.Identity.IsAuthenticated ? User.Identity.Name : "")</span>
+        <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">
+            <button type="submit" class="btn btn-sm btn-outline-danger">خروج <i class="bi bi-box-arrow-right"></i></button>
+        </form>
+    </div>
+
+    <div class="admin-content">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+        @RenderBody()
+    </div>
+
+    <script src="~/assets/js/jquery.min.js"></script>
+    <script src="~/assets/js/bootstrap.bundle.js"></script>
+</body>
+</html>

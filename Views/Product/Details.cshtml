@@ -1,0 +1,128 @@
+@model ProductDetailsViewModel
+@{
+    ViewData["Title"] = Model.Product.Title;
+}
+
+<div class="container margin-top-30">
+    <div class="row">
+
+        <aside class="col-md-4 col-sm-12 col-xs-12 pull-right">
+            <section class="category-section border-radius store-box">
+                <header><i class="bi bi-folder-fill"></i> <h3> دسته بندی ها </h3></header>
+                <ul>
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <li><a asp-controller="Product" asp-action="Archive" asp-route-id="@cat.CategoryId"> @cat.CategoryTitle </a></li>
+                    }
+                </ul>
+            </section>
+
+            <section class="last-news-side border-radius store-box">
+                <header><i class="bi bi-star-fill"></i> <h3> پربازدیدترین محصولات </h3></header>
+                <ul>
+                    @foreach (var p in Model.MostVisitedProducts)
+                    {
+                        <li>
+                            <img class="border-radius" src="~/uploads/products/@p.Image" onerror="this.src='/assets/img/no-image.png'">
+                            <h2><a asp-controller="Product" asp-action="Details" asp-route-id="@p.ProductId">@p.Title</a></h2>
+                            <span>قیمت : @p.Price.ToString("N0") تومان</span>
+                        </li>
+                    }
+                </ul>
+            </section>
+        </aside>
+
+        <div class="col-md-8 col-sm-12 col-xs-12">
+
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">خانه</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Product" asp-action="Archive" asp-route-id="@Model.Product.CategoryId">@Model.Product.Category.CategoryTitle</a></li>
+                <li class="breadcrumb-item active">@Model.Product.Title</li>
+            </ul>
+
+            <section class="single-news border-radius store-box">
+                <header>
+                    <h2>@Model.Product.Title</h2>
+                    <span><i class="bi bi-calendar-event-fill"></i> تاریخ ثبت : @Model.Product.CreateDate.ToString("yyyy/MM/dd")</span>
+                    <span><i class="bi bi-eye-fill"></i> بازدید : @Model.Product.Visit</span>
+                </header>
+                <article>
+                    <img class="inner-img border-radius" src="~/uploads/products/@Model.Product.Image" onerror="this.src='/assets/img/no-image.png'" />
+
+                    <div class="product-buy-box border-radius mb-3 p-3">
+                        <h3 class="text-danger">قیمت : @Model.Product.Price.ToString("N0") تومان</h3>
+                        <p>
+                            موجودی انبار :
+                            @if (Model.Product.Count > 0)
+                            {
+                                <span class="text-success">@Model.Product.Count عدد</span>
+                            }
+                            else
+                            {
+                                <span class="text-danger">ناموجود</span>
+                            }
+                        </p>
+
+                        @if (Model.Product.Count > 0)
+                        {
+                            <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex align-items-center gap-2">
+                                <input type="hidden" name="productId" value="@Model.Product.ProductId" />
+                                <input type="number" name="quantity" value="1" min="1" max="@Model.Product.Count" class="form-control" style="width:90px" />
+                                <button type="submit" class="btn btn-primary-color"><i class="bi bi-cart-plus"></i> افزودن به سبد خرید</button>
+                            </form>
+                        }
+                    </div>
+
+                    <p>@Model.Product.ShortDescription</p>
+                    <p>@Model.Product.Text</p>
+                </article>
+            </section>
+
+            <section class="comment-layer store-box">
+
+                @if (TempData["CommentSuccess"] != null)
+                {
+                    <div class="alert alert-success">@TempData["CommentSuccess"]</div>
+                }
+                @if (TempData["CommentError"] != null)
+                {
+                    <div class="alert alert-danger">@TempData["CommentError"]</div>
+                }
+
+                <ul id="listComment">
+                    <header> <i class="fa fa-comments"></i><h5> دیدگاه کاربران </h5><span> @Model.Comments.Count دیدگاه </span> </header>
+
+                    @if (!Model.Comments.Any())
+                    {
+                        <li><p>هنوز دیدگاهی برای این محصول ثبت نشده است. اولین نفر باشید!</p></li>
+                    }
+
+                    @foreach (var c in Model.Comments)
+                    {
+                        <li>
+                            <img src="~/assets/img/avatar.png" onerror="this.style.display='none'">
+                            <div>
+                                <span>@c.Name</span>
+                                <span>@c.CreateDate.ToString("yyyy/MM/dd")</span>
+                            </div>
+                            <p>@c.CommentText</p>
+                        </li>
+                    }
+                </ul>
+
+                <h6> شما هم دیدگاه خود را ارسال کنید </h6>
+                <form asp-controller="Product" asp-action="AddComment" method="post" class="comment-form">
+                    <input type="hidden" asp-for="NewComment.ProductId" />
+                    <div>
+                        <input class="form-control" placeholder=" نام و نام خانوادگی" asp-for="NewComment.Name" />
+                        <input class="form-control" placeholder=" ایمیل خود را وارد نمایید " asp-for="NewComment.Email" />
+                    </div>
+                    <textarea class="form-control" placeholder=" متن دیدگاه" asp-for="NewComment.CommentText"></textarea>
+                    <input class="btn btn-primary-color w-100" value="ارسال نظر" type="submit">
+                </form>
+            </section>
+
+        </div>
+
+    </div>
+</div>

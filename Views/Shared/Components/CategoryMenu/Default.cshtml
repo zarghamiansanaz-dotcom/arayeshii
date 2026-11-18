@@ -1,0 +1,6 @@
+@model List<LavazemArayeshi.Models.Category>
+
+@foreach (var cat in Model)
+{
+    <li><a asp-controller="Product" asp-action="Archive" asp-route-id="@cat.CategoryId">@cat.CategoryTitle</a></li>
+}

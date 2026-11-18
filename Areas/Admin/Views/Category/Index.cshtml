@@ -1,0 +1,34 @@
+@model List<Category>
+@{
+    ViewData["Title"] = "دسته بندی ها";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>مدیریت دسته بندی ها</h2>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-circle"></i> افزودن دسته بندی</a>
+</div>
+
+<table class="table table-bordered table-hover bg-white">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>عنوان دسته بندی</th>
+            <th>تعداد محصولات</th>
+            <th>عملیات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cat in Model)
+        {
+            <tr>
+                <td>@cat.CategoryId</td>
+                <td>@cat.CategoryTitle</td>
+                <td>@cat.Products.Count</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@cat.CategoryId" class="btn btn-sm btn-warning"><i class="bi bi-pencil-square"></i> ویرایش</a>
+                    <a asp-action="Delete" asp-route-id="@cat.CategoryId" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i> حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

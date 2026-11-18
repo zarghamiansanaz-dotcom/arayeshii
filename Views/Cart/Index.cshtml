@@ -1,0 +1,68 @@
+@model List<CartItem>
+@{
+    ViewData["Title"] = "سبد خرید";
+}
+
+<div class="container margin-top-30">
+    <div class="row">
+        <div class="col-12">
+
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">خانه</a></li>
+                <li class="breadcrumb-item active">سبد خرید</li>
+            </ul>
+
+            <section class="last-news-section border-radius store-box p-3">
+                <header><i class="bi bi-cart3"></i> <h3> سبد خرید شما </h3></header>
+
+                @if (!Model.Any())
+                {
+                    <p class="p-3">سبد خرید شما خالی است. <a asp-controller="Home" asp-action="Index">بازگشت به فروشگاه</a></p>
+                }
+                else
+                {
+                    <table class="table table-bordered text-center mt-3">
+                        <thead>
+                            <tr>
+                                <th>تصویر</th>
+                                <th>نام محصول</th>
+                                <th>قیمت واحد</th>
+                                <th>تعداد</th>
+                                <th>جمع</th>
+                                <th>حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td><img src="~/uploads/products/@item.Image" style="width:60px" onerror="this.src='/assets/img/no-image.png'" /></td>
+                                    <td><a asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId">@item.Title</a></td>
+                                    <td>@item.Price.ToString("N0") تومان</td>
+                                    <td style="width:150px">
+                                        <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="d-flex justify-content-center gap-1">
+                                            <input type="hidden" name="productId" value="@item.ProductId" />
+                                            <input type="number" name="quantity" value="@item.Quantity" min="1" class="form-control form-control-sm" style="width:70px" />
+                                            <button type="submit" class="btn btn-sm btn-outline-primary">به‌روزرسانی</button>
+                                        </form>
+                                    </td>
+                                    <td>@item.TotalPrice.ToString("N0") تومان</td>
+                                    <td><a asp-controller="Cart" asp-action="Remove" asp-route-productId="@item.ProductId" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <h4>جمع کل سبد خرید : @ViewBag.Total.ToString("N0") تومان</h4>
+                        <div class="d-flex gap-2">
+                            <a asp-controller="Cart" asp-action="Clear" class="btn btn-outline-danger">خالی کردن سبد</a>
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-primary-color">ادامه خرید</a>
+                        </div>
+                    </div>
+                }
+            </section>
+
+        </div>
+    </div>
+</div>

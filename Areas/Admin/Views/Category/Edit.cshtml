@@ -1,0 +1,22 @@
+@model Category
+@{
+    ViewData["Title"] = "ویرایش دسته بندی";
+}
+
+<h2 class="mb-4">ویرایش دسته بندی</h2>
+
+<div class="card bg-white p-4" style="max-width:500px">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="CategoryId" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="CategoryTitle" class="form-label"></label>
+            <input asp-for="CategoryTitle" class="form-control" />
+            <span asp-validation-for="CategoryTitle" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+        <a asp-action="Index" class="btn btn-secondary">انصراف</a>
+    </form>
+</div>

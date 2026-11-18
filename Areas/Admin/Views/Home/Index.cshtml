@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "داشبورد";
+}
+
+<h2 class="mb-4">داشبورد مدیریت</h2>
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">دسته بندی ها</h5>
+                <p class="fs-3">@ViewBag.CategoryCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">محصولات</h5>
+                <p class="fs-3">@ViewBag.ProductCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">کل نظرات</h5>
+                <p class="fs-3">@ViewBag.CommentCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title">نظرات تایید نشده</h5>
+                <p class="fs-3">@ViewBag.UnconfirmedCommentCount</p>
+            </div>
+        </div>
+    </div>
+</div>

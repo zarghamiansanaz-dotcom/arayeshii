@@ -1,0 +1,61 @@
+@model List<Comment>
+@{
+    ViewData["Title"] = "نظرات کاربران";
+}
+
+<h2 class="mb-4">مدیریت نظرات کاربران</h2>
+
+<table class="table table-bordered table-hover bg-white">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>محصول</th>
+            <th>نام</th>
+            <th>ایمیل</th>
+            <th>متن دیدگاه</th>
+            <th>تاریخ</th>
+            <th>وضعیت</th>
+            <th>عملیات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.CommentId</td>
+                <td>@(c.Product?.Title)</td>
+                <td>@c.Name</td>
+                <td>@c.Email</td>
+                <td>@c.CommentText</td>
+                <td>@c.CreateDate.ToString("yyyy/MM/dd")</td>
+                <td>
+                    @if (c.IsConfirmed)
+                    {
+                        <span class="badge bg-success">تایید شده</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">در انتظار تایید</span>
+                    }
+                </td>
+                <td>
+                    <div class="d-flex gap-1 flex-wrap">
+                        @if (!c.IsConfirmed)
+                        {
+                            <form asp-action="Confirm" asp-route-id="@c.CommentId" method="post">
+                                <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-check-lg"></i> تایید</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-action="Unconfirm" asp-route-id="@c.CommentId" method="post">
+                                <button type="submit" class="btn btn-sm btn-secondary"><i class="bi bi-x-lg"></i> لغو تایید</button>
+                            </form>
+                        }
+                        <a asp-action="Delete" asp-route-id="@c.CommentId" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i> حذف</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

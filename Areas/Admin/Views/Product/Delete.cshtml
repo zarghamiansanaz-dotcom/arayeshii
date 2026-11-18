@@ -1,0 +1,18 @@
+@model Product
+@{
+    ViewData["Title"] = "حذف محصول";
+}
+
+<h2 class="mb-4">حذف محصول</h2>
+
+<div class="card bg-white p-4" style="max-width:500px">
+    <img src="~/uploads/products/@Model.Image" style="width:120px" class="mb-3" onerror="this.src='/assets/img/no-image.png'" />
+    <p>آیا از حذف محصول «<strong>@Model.Title</strong>» از دسته «@(Model.Category?.CategoryTitle)» مطمئن هستید؟</p>
+    <p class="text-muted">تمام نظرات ثبت شده برای این محصول نیز حذف خواهند شد.</p>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="ProductId" />
+        <button type="submit" class="btn btn-danger">بله، حذف شود</button>
+        <a asp-action="Index" class="btn btn-secondary">انصراف</a>
+    </form>
+</div>

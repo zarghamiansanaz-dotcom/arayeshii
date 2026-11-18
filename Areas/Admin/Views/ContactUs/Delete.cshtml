@@ -1,0 +1,16 @@
+@model ContactUs
+@{
+    ViewData["Title"] = "حذف تماس با ما";
+}
+
+<h2 class="mb-4">حذف رکورد تماس با ما</h2>
+
+<div class="card bg-white p-4" style="max-width:500px">
+    <p>آیا از حذف این رکورد (تلفن: @Model.Tell) مطمئن هستید؟</p>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="ContactId" />
+        <button type="submit" class="btn btn-danger">بله، حذف شود</button>
+        <a asp-action="Index" class="btn btn-secondary">انصراف</a>
+    </form>
+</div>

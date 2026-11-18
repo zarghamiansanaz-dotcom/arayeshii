@@ -1,0 +1,44 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "محصولات";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>مدیریت محصولات</h2>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-circle"></i> افزودن محصول</a>
+</div>
+
+<table class="table table-bordered table-hover bg-white">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>تصویر</th>
+            <th>عنوان</th>
+            <th>دسته بندی</th>
+            <th>قیمت</th>
+            <th>موجودی</th>
+            <th>بازدید</th>
+            <th>اسلایدر</th>
+            <th>عملیات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.ProductId</td>
+                <td><img src="~/uploads/products/@p.Image" style="width:50px;height:50px;object-fit:cover" onerror="this.src='/assets/img/no-image.png'" /></td>
+                <td>@p.Title</td>
+                <td>@(p.Category?.CategoryTitle)</td>
+                <td>@p.Price.ToString("N0")</td>
+                <td>@p.Count</td>
+                <td>@p.Visit</td>
+                <td>@(p.ShowSlider ? "بله" : "خیر")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@p.ProductId" class="btn btn-sm btn-warning"><i class="bi bi-pencil-square"></i></a>
+                    <a asp-action="Delete" asp-route-id="@p.ProductId" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
